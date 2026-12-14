@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/', rotulo: 'Painel' },
   { href: '/vendas', rotulo: 'Vendas' },
   { href: '/produtos', rotulo: 'Produtos' },
+  { href: '/calculadora', rotulo: 'Calculadora' },
 ];
 
 export default function Nav() {
