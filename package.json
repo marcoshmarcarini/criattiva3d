@@ -1,0 +1,1 @@
+{"dependencies":{"firebase":"^11.0.0","next":"^15.1.0","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"@types/node":"^22.0.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","typescript":"^5.0.0"},"name":"criattiva3d-painel","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start"},"version":"1.0.0"}

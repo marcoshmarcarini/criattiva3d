@@ -1,0 +1,366 @@
+/* Paleta extraída da logo oficial da Criattiva3D */
+:root {
+  --bege: #f3efeb;
+  --rosa: #f6a6bb;
+  --rosa-forte: #d95d82;
+  --menta: #a2dac2;
+  --menta-forte: #2f8f6b;
+  --lavanda: #d2ced6;
+  --lavanda-forte: #918295;
+  --cinza: #3e3a42;
+  --branco: #ffffff;
+  --borda: #e7e0d8;
+  --raio: 16px;
+  --sombra: 0 2px 10px rgba(62, 58, 66, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bege);
+  color: var(--cinza);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--rosa-forte);
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ---------- navegação ---------- */
+.nav {
+  background: var(--branco);
+  border-bottom: 3px solid var(--rosa);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cinza);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.marca img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.marca small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lavanda-forte);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--cinza);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  background: var(--bege);
+}
+
+.nav-links a.ativo {
+  background: var(--menta);
+  color: #14532d;
+}
+
+/* ---------- cartões e números ---------- */
+h1 {
+  font-size: 1.6rem;
+  margin: 8px 0 4px;
+}
+
+.subtitulo {
+  color: var(--lavanda-forte);
+  margin: 0 0 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px;
+}
+
+.card .rotulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lavanda-forte);
+  margin: 0 0 6px;
+}
+
+.card .valor {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.card.rosa {
+  border-top: 5px solid var(--rosa);
+}
+.card.menta {
+  border-top: 5px solid var(--menta);
+}
+.card.lavanda {
+  border-top: 5px solid var(--lavanda);
+}
+
+.secao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.secao h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+/* ---------- gráfico de barras (CSS puro) ---------- */
+.barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 170px;
+  padding-top: 10px;
+}
+
+.barra-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.barra {
+  width: 100%;
+  max-width: 64px;
+  background: linear-gradient(180deg, var(--rosa), var(--rosa-forte));
+  border-radius: 8px 8px 0 0;
+  min-height: 3px;
+}
+
+.barra-valor {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.barra-mes {
+  font-size: 0.75rem;
+  color: var(--lavanda-forte);
+  text-transform: capitalize;
+}
+
+/* ---------- tabelas ---------- */
+.tabela-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lavanda-forte);
+}
+
+td.numero,
+th.numero {
+  text-align: right;
+}
+
+.positivo {
+  color: var(--menta-forte);
+  font-weight: 700;
+}
+
+.negativo {
+  color: var(--rosa-forte);
+  font-weight: 700;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--bege);
+  border: 1px solid var(--lavanda);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- formulários e botões ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--lavanda);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--branco);
+  color: var(--cinza);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--menta);
+  border-color: var(--menta-forte);
+}
+
+.botao {
+  display: inline-block;
+  background: var(--rosa-forte);
+  color: var(--branco);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(1.07);
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.botao.secundario {
+  background: var(--menta);
+  color: #14532d;
+}
+
+.botao.fantasma {
+  background: transparent;
+  color: var(--rosa-forte);
+  border: 1px solid var(--rosa);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.aviso {
+  background: #fdf3e7;
+  border: 1px solid #f0d9b5;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+}
+
+.erro {
+  color: var(--rosa-forte);
+  font-weight: 600;
+}
+
+.vazio {
+  color: var(--lavanda-forte);
+  text-align: center;
+  padding: 26px 10px;
+}
+
+.rodape {
+  text-align: center;
+  color: var(--lavanda-forte);
+  font-size: 0.85rem;
+  padding: 18px;
+}
+
+.login-box {
+  max-width: 420px;
+  margin: 40px auto;
+}
