@@ -52,12 +52,16 @@ export const receita = (v: Venda) => v.precoUnitario * v.quantidade;
 export const lucro = (v: Venda) =>
   receita(v) - v.taxa - v.custoUnitario * v.quantidade;
 
+// Catálogo publicado no Mercado Livre em 2026-12-14 (custos ainda estimados,
+// até o teste de impressão travar gramas e tempo reais).
 const PRODUTOS_INICIAIS: Produto[] = [
-  { id: 'divisoria', nome: 'Divisória modular de gaveta (kit 6)', material: 'PLA', custo: 21.08, preco: 49.9 },
   { id: 'pia', nome: 'Organizador de pia', material: 'PETG', custo: 15.5, preco: 34.9 },
-  { id: 'utensilios', nome: 'Organizador de utensílios', material: 'PETG', custo: 26.0, preco: 79.9 },
-  { id: 'tampas', nome: 'Organizador de tampas modular', material: 'PETG', custo: 31.54, preco: 89.9 },
-  { id: 'papel-toalha', nome: 'Suporte de papel-toalha', material: 'PLA', custo: 21.21, preco: 59.9 },
+  { id: 'utensilios', nome: 'Porta-utensílios de cozinha', material: 'PETG', custo: 25.1, preco: 79.9 },
+  { id: 'tampas', nome: 'Organizador de tampas de panela', material: 'PETG', custo: 27.7, preco: 89.9 },
+  { id: 'capsulas', nome: 'Organizador de cápsulas Dolce Gusto (16)', material: 'PLA', custo: 39.0, preco: 78.9 },
+  { id: 'temperos', nome: 'Suporte de temperos (12 potinhos)', material: 'PLA', custo: 39.0, preco: 78.9 },
+  { id: 'sacolas', nome: 'Dispenser de sacolas plásticas', material: 'PLA', custo: 39.0, preco: 78.9 },
+  { id: 'celular', nome: 'Suporte de celular para cozinha', material: 'PLA', custo: 22.01, preco: 59.9 },
 ];
 
 /* ---------- modo local (sem Firebase): localStorage ---------- */

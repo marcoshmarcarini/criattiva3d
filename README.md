@@ -10,7 +10,7 @@ para acompanhar as vendas da loja e lançar cada pedido.
   últimos 6 meses, receita por canal e últimas vendas.
 - **Vendas** — lançar venda (produto, canal, quantidade, preço, taxas/frete,
   custo) e histórico com filtro por mês e canal, já com o lucro calculado.
-- **Produtos** — os 5 produtos do kit já cadastrados com custo e preço
+- **Produtos** — os 7 produtos do catálogo já cadastrados com custo e preço
   estimados; tudo editável.
 
 ## Rodar no seu computador
@@ -73,7 +73,7 @@ Sem as variáveis do Firebase, o site publicado continua em modo local
    Isso garante que só você (logado) lê e escreve os seus dados.
 7. Faça um novo deploy na Vercel (Deployments → ⋯ → Redeploy) para as
    variáveis entrarem. Ao abrir o site, ele pede login; crie sua conta na
-   tela de login e os 5 produtos são cadastrados automaticamente.
+   tela de login e os 7 produtos são cadastrados automaticamente.
 
 Os dados ficam em `users/{seu-uid}/vendas` e `users/{seu-uid}/produtos`
 no Firestore.

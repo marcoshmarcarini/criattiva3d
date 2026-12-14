@@ -20,8 +20,8 @@ interface Premissas {
 }
 
 const PREMISSAS_PADRAO: Premissas = {
-  plaKg: 95,
-  petgKg: 115,
+  plaKg: 90,
+  petgKg: 78.54,
   energiaKwh: 0.95,
   potenciaW: 150,
   horaMaquina: 2,
@@ -37,11 +37,13 @@ const PREMISSAS_PADRAO: Premissas = {
 
 /** gramas e horas estimadas dos produtos do kit (editáveis na tela) */
 const ESTIMATIVAS: Record<string, { gramas: number; horas: number }> = {
-  divisoria: { gramas: 104, horas: 2.5 },
   pia: { gramas: 60, horas: 2 },
   utensilios: { gramas: 106, horas: 4 },
   tampas: { gramas: 109, horas: 5 },
-  'papel-toalha': { gramas: 82, horas: 3.5 },
+  capsulas: { gramas: 130, horas: 7.3 },
+  temperos: { gramas: 132, horas: 7.3 },
+  sacolas: { gramas: 130, horas: 7.3 },
+  celular: { gramas: 67, horas: 4 },
 };
 
 /** custo por unidade abaixo de R$ 79 (pacote 0,3–0,5 kg, reputação verde) */
@@ -110,9 +112,9 @@ export default function Calculadora() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [produtoId, setProdutoId] = useState('');
   const [material, setMaterial] = useState<'PLA' | 'PETG'>('PLA');
-  const [gramas, setGramas] = useState(104);
-  const [horas, setHoras] = useState(2.5);
-  const [preco, setPreco] = useState(49.9);
+  const [gramas, setGramas] = useState(60);
+  const [horas, setHoras] = useState(2);
+  const [preco, setPreco] = useState(34.9);
   const [kitQtd, setKitQtd] = useState(1);
   const [tipoAnuncio, setTipoAnuncio] = useState<'classico' | 'premium'>(
     'classico',
