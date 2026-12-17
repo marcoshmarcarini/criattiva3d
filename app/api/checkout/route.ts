@@ -7,7 +7,8 @@ export const runtime = 'nodejs';
 
 /**
  * Cria o pedido e, se MERCADO_PAGO_ACCESS_TOKEN estiver configurado,
- * a preferência do Checkout Pro do Mercado Pago.
+ * a order do Checkout Pro via API de Orders do Mercado Pago
+ * (POST /v1/orders; a API de Preferences está sendo descontinuada).
  * Preços são SEMPRE recalculados no servidor a partir de lib/loja.ts —
  * o que o navegador manda é só id + quantidade.
  */
@@ -70,50 +71,64 @@ export async function POST(req: Request) {
   }
 
   const origem = new URL(req.url).origin;
-  const respostaMp = await fetch('https://api.mercadopago.com/checkout/preferences', {
+  // Checkout Pro via Orders: valores como string decimal com 2 casas;
+  // total_amount precisa ser exatamente a soma de unit_price x quantity.
+  const valor = (n: number) => n.toFixed(2);
+  const respostaMp = await fetch('https://api.mercadopago.com/v1/orders', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
+      'X-Idempotency-Key': pedidoId,
     },
     body: JSON.stringify({
-      items: itens.map((i) => ({
-        id: i.id,
-        title: `Criattiva3D — ${i.nome}${i.cor ? ` (${i.cor})` : ''}`,
-        quantity: i.quantidade,
-        unit_price: i.preco,
-        currency_id: 'BRL',
-      })),
-      payer: { name: nome },
+      type: 'online',
+      processing_mode: 'manual',
+      total_amount: valor(total),
       external_reference: pedidoId,
-      back_urls: {
-        success: `${origem}/loja/sucesso?pedido=${pedidoId}`,
-        pending: `${origem}/loja/pendente?pedido=${pedidoId}`,
-        failure: `${origem}/loja/falha?pedido=${pedidoId}`,
+      description: 'Pedido Criattiva3D',
+      items: itens.map((i) => ({
+        external_code: i.id.slice(0, 30),
+        title: `Criattiva3D — ${i.nome}${i.cor ? ` (${i.cor})` : ''}`.slice(0, 256),
+        quantity: i.quantidade,
+        unit_price: valor(i.preco),
+      })),
+      config: {
+        statement_descriptor: 'CRIATTIVA3D',
+        online: {
+          success_url: `${origem}/loja/sucesso?pedido=${pedidoId}`,
+          pending_url: `${origem}/loja/pendente?pedido=${pedidoId}`,
+          failure_url: `${origem}/loja/falha?pedido=${pedidoId}`,
+          auto_return: 'approved',
+        },
       },
-      auto_return: 'approved',
-      notification_url: `${origem}/api/mercadopago/webhook`,
-      statement_descriptor: 'CRIATTIVA3D',
     }),
   });
 
   if (!respostaMp.ok) {
-    console.error('[loja] Mercado Pago recusou a preferência:', await respostaMp.text());
+    console.error('[loja] Mercado Pago recusou a order:', await respostaMp.text());
     return NextResponse.json(
       { erro: 'Não foi possível iniciar o pagamento agora. Tente novamente ou peça pelo WhatsApp.' },
       { status: 502 },
     );
   }
 
-  const preferencia = (await respostaMp.json()) as { id: string; init_point: string };
+  const order = (await respostaMp.json()) as { id: string; checkout_url?: string };
+  if (!order.checkout_url) {
+    console.error('[loja] Order sem checkout_url:', order.id);
+    return NextResponse.json(
+      { erro: 'Não foi possível iniciar o pagamento agora. Tente novamente ou peça pelo WhatsApp.' },
+      { status: 502 },
+    );
+  }
   await atualizarPedido(pedidoId, {
-    mercadoPago: { preferenceId: preferencia.id },
+    mercadoPago: { orderId: order.id },
   });
 
   return NextResponse.json({
     pedidoId,
     pagamentoOnline: true,
     total,
-    urlPagamento: preferencia.init_point,
+    urlPagamento: order.checkout_url,
   });
 }

@@ -22,7 +22,7 @@ export interface PedidoLoja {
   cliente: { nome: string; telefone: string; observacao?: string };
   status: 'aguardando_pagamento' | 'pago' | 'pendente' | 'recusado' | 'sem_pagamento_online';
   criadoEm: string;
-  mercadoPago?: { preferenceId?: string; paymentId?: string; statusMp?: string };
+  mercadoPago?: { orderId?: string; preferenceId?: string; paymentId?: string; statusMp?: string; statusDetailMp?: string };
 }
 
 export async function salvarPedido(pedido: PedidoLoja): Promise<boolean> {

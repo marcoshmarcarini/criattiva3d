@@ -100,11 +100,12 @@ Painel, Vendas, Produtos, Calculadora e a lista de pedidos da loja.
 É lá que você ajusta valores e preenche `WHATSAPP_LOJA`
 (ex.: `'5528999999999'`; vazio esconde o botão de WhatsApp).
 
-### Ligar o pagamento (Mercado Pago Checkout Pro)
+### Ligar o pagamento (Mercado Pago Checkout Pro via API de Orders)
 
 1. Acesse [mercadopago.com.br/developers](https://www.mercadopago.com.br/developers)
-   logado na sua conta e clique em **Suas integrações → Criar aplicação**
-   (tipo: pagamentos online / Checkout Pro).
+   logado na sua conta e clique em **Suas integrações → Criar aplicação**:
+   solução **Checkout Pro** e, em Tipo de API, **API de Orders**
+   (a API de Preferences está sendo descontinuada).
 2. Dentro da aplicação, em **Credenciais de produção**, copie o
    **Access Token** (começa com `APP_USR-`). Para testar antes, use o
    token de **Credenciais de teste** e os cartões de teste do MP.
@@ -113,10 +114,11 @@ Painel, Vendas, Produtos, Calculadora e a lista de pedidos da loja.
    é segredo e só o servidor usa). Faça um redeploy.
 4. **Webhook:** na aplicação do MP, em **Webhooks**, configure a URL
    `https://SEU-DOMINIO/api/mercadopago/webhook` com o evento
-   **Pagamentos**. É ele que marca o pedido como pago/pendente/recusado.
-   (A preferência já envia `notification_url`, mas configurar no painel
-   garante o recebimento.) O segredo de assinatura mostrado ali pode ir
-   em `MERCADO_PAGO_WEBHOOK_SECRET` (opcional).
+   **Order (Mercado Pago)**. É ele que marca o pedido como
+   pago/pendente/recusado. Na API de Orders a notificação é configurada
+   só no painel (não há `notification_url` por order). O segredo de
+   assinatura mostrado ali pode ir em `MERCADO_PAGO_WEBHOOK_SECRET`
+   (opcional).
 5. Defina também `NEXT_PUBLIC_SITE_URL` com a URL pública
    (ex.: `https://criattiva3d.vercel.app`) para o Open Graph.
 
