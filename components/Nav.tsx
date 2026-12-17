@@ -7,6 +7,7 @@ import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { auth, firebaseAtivo } from '@/lib/firebase';
 
 const LINKS = [
+  { href: '/admin', rotulo: 'Admin' },
   { href: '/', rotulo: 'Painel' },
   { href: '/vendas', rotulo: 'Vendas' },
   { href: '/produtos', rotulo: 'Produtos' },
@@ -22,6 +23,9 @@ export default function Nav() {
     if (!firebaseAtivo || !auth) return;
     return onAuthStateChanged(auth, setUsuario);
   }, []);
+
+  // A loja pública não mostra a navegação do painel.
+  if (caminho === '/loja' || caminho.startsWith('/loja/')) return null;
 
   async function sair() {
     if (auth) await signOut(auth);
