@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { itemLojaPorId } from '@/lib/loja';
-import { salvarPedido, atualizarPedido, type ItemPedido } from '@/lib/pedidos';
+import { salvarPedido, atualizarPedido, type ItemPedido, type PedidoLoja } from '@/lib/pedidos';
+import { mensagemNovoPedido, notificarWhatsApp } from '@/lib/notificar';
 import { buscarProdutoAdminPorId } from '@/lib/produtos-loja';
 
 export const runtime = 'nodejs';
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
   const pedidoId = `loja-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   const token = process.env.MERCADO_PAGO_ACCESS_TOKEN;
 
-  await salvarPedido({
+  const pedido: PedidoLoja = {
     id: pedidoId,
     itens,
     total,
@@ -63,7 +64,11 @@ export async function POST(req: Request) {
     },
     status: token ? 'aguardando_pagamento' : 'sem_pagamento_online',
     criadoEm: new Date().toISOString(),
-  });
+  };
+  await salvarPedido(pedido);
+  // Aviso no WhatsApp do Marcos e da Mabelly (CallMeBot). Nunca quebra
+  // o checkout: notificarWhatsApp só registra no log se falhar.
+  await notificarWhatsApp(mensagemNovoPedido(pedido, new URL(req.url).origin));
 
   if (!token) {
     // Pagamento online ainda não ativado: a loja avisa e oferece WhatsApp.

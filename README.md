@@ -155,6 +155,35 @@ com o seu token antes de mudar qualquer status. Se um dia quiser fechar
 isso de vez, o caminho é Firebase Admin SDK com conta de serviço no
 servidor — aí a regra vira só `allow read, write: if request.auth != null`.
 
+### Aviso de compra no WhatsApp (CallMeBot)
+
+Quando entra um pedido novo e quando o pagamento é confirmado, a loja
+manda um WhatsApp para o Marcos e para a Mabelly via
+[CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/)
+(grátis, uso pessoal). Cada celular ativa uma vez:
+
+1. Salve o número do bot **+34 623 78 95 80** nos contatos do celular
+   (o número pode mudar um dia — confira na página do CallMeBot acima).
+2. Envie para esse contato, pelo WhatsApp, exatamente esta mensagem:
+   `I allow callmebot to send me messages`
+3. O bot responde "API Activated for your phone number. Your APIKEY
+   is ..." — essa é a sua apikey. Se não responder em 2 minutos, tente
+   de novo depois de 24h (orientação do próprio CallMeBot).
+4. Na Vercel, em **Settings → Environment Variables** (ambiente
+   **Production**), cadastre as quatro variáveis abaixo e faça
+   **Redeploy**:
+
+   | Variável | Valor |
+   |---|---|
+   | `CALLMEBOT_MARCOS_PHONE` | `+5528999220322` |
+   | `CALLMEBOT_MARCOS_APIKEY` | apikey que o bot mandou para o Marcos |
+   | `CALLMEBOT_MABELLY_PHONE` | `+5528999248804` |
+   | `CALLMEBOT_MABELLY_APIKEY` | apikey que o bot mandou para a Mabelly |
+
+Sem as variáveis (ou se o CallMeBot falhar), a loja funciona igual —
+só não manda o aviso e registra no log. A apikey é segredo: nunca
+cole no código, no GitHub nem no chat; só na Vercel.
+
 ### Deploy
 
 Mesmo fluxo de sempre: subir o projeto (GitHub ou zip) e a Vercel faz o

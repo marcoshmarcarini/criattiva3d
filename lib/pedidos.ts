@@ -4,7 +4,7 @@
  * permitirem a escrita, o erro é registrado no log e o fluxo continua —
  * veja a regra necessária no README.
  */
-import { doc, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
 export interface ItemPedido {
@@ -36,6 +36,18 @@ export async function salvarPedido(pedido: PedidoLoja): Promise<boolean> {
   } catch (erro) {
     console.error('[loja] Falha ao salvar pedido (regras do Firestore?):', erro);
     return false;
+  }
+}
+
+/** Lê um pedido. As regras atuais só permitem leitura com login, então
+ *  no servidor (webhook) isto pode voltar null — quem chama trata. */
+export async function buscarPedido(id: string): Promise<PedidoLoja | null> {
+  if (!db) return null;
+  try {
+    const snap = await getDoc(doc(db, 'pedidos_loja', id));
+    return snap.exists() ? (snap.data() as PedidoLoja) : null;
+  } catch {
+    return null;
   }
 }
 

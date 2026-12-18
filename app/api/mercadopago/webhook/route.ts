@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { atualizarPedido, type PedidoLoja } from '@/lib/pedidos';
+import { atualizarPedido, buscarPedido, type PedidoLoja } from '@/lib/pedidos';
+import {
+  mensagemPagoGenerica,
+  mensagemPedidoPago,
+  notificarWhatsApp,
+} from '@/lib/notificar';
 
 export const runtime = 'nodejs';
 
@@ -43,6 +48,29 @@ const STATUS_POR_PAGAMENTO: Record<string, PedidoLoja['status']> = {
   charged_back: 'recusado',
 };
 
+/**
+ * Avisa no WhatsApp quando o pedido vira "pago" — só na transição:
+ * se o pedido já estava pago (webhook repetido), não avisa de novo.
+ * As regras do Firestore só permitem leitura com login, então a leitura
+ * pode voltar null no servidor; nesse caso avisamos com os dados da
+ * order/pagamento do MP (total + id) e o detalhe fica no admin.
+ */
+async function avisarSeVirouPago(
+  pedidoId: string,
+  novoStatus: PedidoLoja['status'],
+  totalMp: number | undefined,
+  origem: string,
+): Promise<void> {
+  if (novoStatus !== 'pago') return;
+  const pedido = await buscarPedido(pedidoId);
+  if (pedido?.status === 'pago') return; // já avisado
+  await notificarWhatsApp(
+    pedido
+      ? mensagemPedidoPago({ ...pedido, status: 'pago' }, origem)
+      : mensagemPagoGenerica(pedidoId, totalMp, origem),
+  );
+}
+
 export async function POST(req: Request) {
   const token = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   if (!token) return NextResponse.json({ ok: true });
@@ -79,10 +107,19 @@ export async function POST(req: Request) {
       status: string;
       status_detail?: string;
       external_reference?: string;
+      total_amount?: string;
     };
     if (order.external_reference) {
+      const novoStatus = statusDaOrder(order.status, order.status_detail);
+      // Antes de atualizar, para enxergar a transição para "pago".
+      await avisarSeVirouPago(
+        order.external_reference,
+        novoStatus,
+        order.total_amount ? Number(order.total_amount) : undefined,
+        url.origin,
+      );
       await atualizarPedido(order.external_reference, {
-        status: statusDaOrder(order.status, order.status_detail),
+        status: novoStatus,
         mercadoPago: {
           orderId: order.id,
           statusMp: order.status,
@@ -104,10 +141,18 @@ export async function POST(req: Request) {
     const pagamento = (await resposta.json()) as {
       status: string;
       external_reference?: string;
+      transaction_amount?: number;
     };
     if (pagamento.external_reference) {
+      const novoStatus = STATUS_POR_PAGAMENTO[pagamento.status] ?? 'pendente';
+      await avisarSeVirouPago(
+        pagamento.external_reference,
+        novoStatus,
+        pagamento.transaction_amount,
+        url.origin,
+      );
       await atualizarPedido(pagamento.external_reference, {
-        status: STATUS_POR_PAGAMENTO[pagamento.status] ?? 'pendente',
+        status: novoStatus,
         mercadoPago: { paymentId: recursoId, statusMp: pagamento.status },
       });
     }
