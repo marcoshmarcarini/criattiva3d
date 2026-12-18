@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AVISO_NATAL,
   KITS_LOJA,
+  FESTA_LOJA,
   NATAL_LOJA,
   PRODUTOS_LOJA,
   hexDaCor,
@@ -28,6 +29,7 @@ const DEPARTAMENTOS = [
   { id: 'arvore', rotulo: 'Árvore e bolinhas' },
   { id: 'croche', rotulo: 'Estilo crochê' },
   { id: 'sacras', rotulo: 'Sacras e presépios' },
+  { id: 'festa', rotulo: 'Festa e doces' },
   { id: 'novidades', rotulo: 'Novidades' },
 ] as const;
 type DepartamentoId = (typeof DEPARTAMENTOS)[number]['id'];
@@ -36,6 +38,7 @@ function departamentoDoItem(item: ItemLoja): DepartamentoId {
   if (item.id.startsWith('admin-')) return 'novidades';
   if (item.categoria === 'Kits de Natal') return 'kits';
   if (item.categoria === 'Organizadores') return 'organizadores';
+  if (item.categoria === 'Festa e doces') return 'festa';
   switch (item.selo) {
     case 'Mesa de Natal': return 'mesa';
     case 'Árvore': return 'arvore';
@@ -209,7 +212,7 @@ export default function LojaPage() {
   }, [gavetaAberta]);
 
   const catalogo = useMemo(
-    () => [...KITS_LOJA, ...NATAL_LOJA, ...produtosAdmin, ...PRODUTOS_LOJA],
+    () => [...KITS_LOJA, ...FESTA_LOJA, ...NATAL_LOJA, ...produtosAdmin, ...PRODUTOS_LOJA],
     [produtosAdmin],
   );
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<rect width="800" height="800" fill="#f3efeb"/>
+<circle cx="400" cy="320" r="190" fill="#9cd9c2"/>
+<path d="M310 360 a90 90 0 0 1 180 0 z" fill="#ffffff"/>
+<polygon points="325,365 475,365 445,455 355,455" fill="#72788c"/>
+<text x="400" y="585" font-family="Georgia,serif" font-size="50" fill="#3e3a42" text-anchor="middle"><tspan x="400" dy="0">Vaso cauda de sereia</tspan></text>
+<text x="400" y="730" font-family="sans-serif" font-size="29" fill="#918295" text-anchor="middle">Criattiva3D · foto da peça em breve</text>
+</svg>
