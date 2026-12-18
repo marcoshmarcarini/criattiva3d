@@ -7,6 +7,7 @@ import { db, firebaseAtivo } from '@/lib/firebase';
 import { formatarPreco } from '@/lib/loja';
 import type { PedidoLoja } from '@/lib/pedidos';
 import AdminProdutos from '@/components/AdminProdutos';
+import GraficosVendas from '@/components/GraficosVendas';
 
 const ROTULOS_STATUS: Record<string, string> = {
   aguardando_pagamento: 'Aguardando pagamento',
@@ -42,10 +43,12 @@ export default function AdminPage() {
     <>
       <h1>Admin Criattiva3D</h1>
       <p>
-        <Link href="/">Painel</Link> · <Link href="/vendas">Vendas</Link> ·{' '}
+        <Link href="/">Painel</Link> · <Link href="/admin/vendas">Tabela de vendas</Link> · <Link href="/vendas">Lançar venda</Link> ·{' '}
         <Link href="/produtos">Produtos</Link> · <Link href="/calculadora">Calculadora</Link> ·{' '}
         <Link href="/loja">Ver a loja</Link>
       </p>
+
+      <GraficosVendas />
 
       <AdminProdutos />
 
